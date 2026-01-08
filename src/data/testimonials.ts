@@ -1,0 +1,58 @@
+import type { Testimonial } from '@/types';
+
+export const testimonials: Testimonial[] = [
+  {
+    id: '1',
+    name: 'Sarah & Michael',
+    location: 'Salt Lake City, UT',
+    rating: 5,
+    text: 'This was hands-down the most magical experience of our lives. Watching the sunrise from above the Wasatch Mountains with champagne in hand—it doesn\'t get more romantic than this. Derek was an incredible pilot who made us feel completely safe while sharing fascinating stories about ballooning.',
+    date: '2025-10-15',
+    flightType: 'Private Sunrise Flight',
+  },
+  {
+    id: '2',
+    name: 'The Johnson Family',
+    location: 'Park City, UT',
+    rating: 5,
+    text: 'We surprised our kids with a balloon ride for their birthdays, and they still talk about it months later. The whole team made it an educational experience too—teaching them about how balloons work and letting them help with inflation. Truly unforgettable!',
+    date: '2025-09-22',
+    flightType: 'Private Flight',
+  },
+  {
+    id: '3',
+    name: 'Jennifer R.',
+    location: 'Ogden, UT',
+    rating: 5,
+    text: 'I was terrified of heights but always dreamed of flying in a balloon. The team was so patient and reassuring. Once we lifted off, I felt completely at peace—no stomach-dropping feelings, just pure serenity. Now I can\'t wait to go again!',
+    date: '2025-11-03',
+    flightType: 'Private Sunset Flight',
+  },
+  {
+    id: '4',
+    name: 'David & Amanda',
+    location: 'Denver, CO',
+    rating: 5,
+    text: 'We drove up from Colorado specifically for this experience, and it exceeded every expectation. The views of the Utah landscape at sunrise were breathtaking. Stephen was an amazing pilot with years of festival experience—you could tell he truly loves what he does.',
+    date: '2025-08-17',
+    flightType: 'Private Sunrise Flight',
+  },
+  {
+    id: '5',
+    name: 'Corporate Event - TechStart Inc.',
+    location: 'American Fork, UT',
+    rating: 5,
+    text: 'We hired Salt Lake Soaring for our company retreat with tethered rides, and it was the highlight of the entire event. Our employees are still raving about it. The team was professional, organized, and created an experience our team will never forget.',
+    date: '2025-07-28',
+    flightType: 'Tethered Rides Event',
+  },
+  {
+    id: '6',
+    name: 'Robert M.',
+    location: 'Eden, UT',
+    rating: 5,
+    text: 'As an Air Force veteran, I was honored to be part of the Warriors Aloft program. Floating peacefully above the mountains was incredibly therapeutic. Thank you for giving back to those who served. This program means more than you know.',
+    date: '2025-09-10',
+    flightType: 'Warriors Aloft',
+  },
+];

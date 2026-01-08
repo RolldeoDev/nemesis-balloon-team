@@ -1,0 +1,231 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // URL configuration moved to prisma.config.ts (Prisma 7+)
+}
+
+// ========================================
+// Authentication (NextAuth.js compatible)
+// ========================================
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified DateTime?
+  name          String
+  password      String?   // For credentials auth
+  role          String    @default("editor") // "admin" or "editor"
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  history       ContentHistory[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ========================================
+// Content Types
+// ========================================
+
+model FAQCategory {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  icon        String?
+  description String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  questions FAQ[]
+}
+
+model FAQ {
+  id         String   @id @default(cuid())
+  categoryId String
+  question   String
+  answer     String
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  category FAQCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+}
+
+model Pilot {
+  id          String   @id @default(cuid())
+  name        String
+  title       String
+  bio         String
+  credentials String   @default("[]")
+  highlights  String   @default("[]")
+  imageId     String?
+  featured    Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  image Image? @relation(fields: [imageId], references: [id])
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  tagline     String
+  description String
+  price       Int
+  priceNote   String?
+  duration    String
+  includes    String   @default("[]")
+  highlights  String   @default("[]")
+  imageId     String?
+  featured    Boolean  @default(false)
+  bookingUrl  String
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  image Image? @relation(fields: [imageId], references: [id])
+}
+
+model Fleet {
+  id           String   @id @default(cuid())
+  name         String
+  nickname     String?
+  description  String
+  manufacturer String
+  model        String
+  year         Int
+  volume       String
+  registration String
+  capacity     Int
+  features     String   @default("[]")
+  imageId      String?
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  image Image? @relation(fields: [imageId], references: [id])
+}
+
+model Testimonial {
+  id         String   @id @default(cuid())
+  name       String
+  location   String
+  rating     Int
+  text       String
+  date       DateTime
+  flightType String?
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Location {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  imageId   String
+  title     String?
+  alt       String
+  category  String
+  featured  Boolean  @default(false)
+  visible   Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  image Image @relation(fields: [imageId], references: [id])
+}
+
+// ========================================
+// Media & Settings
+// ========================================
+
+model Image {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  mimeType     String
+  width        Int?
+  height       Int?
+  size         Int
+  uploadedBy   String
+  createdAt    DateTime @default(now())
+
+  galleryImages GalleryImage[]
+  pilots        Pilot[]
+  services      Service[]
+  fleet         Fleet[]
+}
+
+model SiteSettings {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
+
+model ContentHistory {
+  id        String   @id @default(cuid())
+  tableName String
+  recordId  String
+  action    String
+  changes   String
+  userId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([tableName, recordId])
+}
